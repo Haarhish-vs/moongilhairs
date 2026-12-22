@@ -54,7 +54,7 @@ try {
 
   res = await fetch(BASE + "/api/auth/session", { headers: { cookie } });
   check("session valid with cookie", (await res.json()).authenticated === true);
-  res = await fetch(BASE + "/clients", { headers: { cookie }, redirect: "manual" });
+  res = await fetch(BASE + "/dashboard", { headers: { cookie }, redirect: "manual" });
   check("protected page loads with cookie (200)", res.status === 200);
   res = await fetch(BASE + "/api/auth/session", { headers: { cookie: cookie.slice(0, -3) + "abc" }, redirect: "manual" });
   check("tampered cookie rejected", res.status === 401);

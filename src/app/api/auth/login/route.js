@@ -30,7 +30,9 @@ export async function POST(request) {
     ok = await verifyAdminCredentials(parsed.data.email, parsed.data.password);
   } catch (e) {
     console.error("[auth] login unavailable:", e?.message); // key names only, never values
-    return NextResponse.json({ error: "Server is not configured" }, { status: 503 });
+    // Only variable NAMES are shown (never values), so a mis-set deployment can be fixed from this message.
+    const names = Array.isArray(e?.keys) && e.keys.length ? ` Check these environment variables: ${e.keys.join(", ")}.` : "";
+    return NextResponse.json({ error: `Server is not configured.${names}` }, { status: 503 });
   }
 
   if (!ok) {

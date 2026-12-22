@@ -56,3 +56,20 @@ npm run verify:auth      # checks Supabase connectivity, bcrypt, sessions, rate 
 - Sessions are signed JWTs (`jose`) in an HTTP-only, SameSite=Lax cookie (Secure in production). All routes except `/login` are protected by `src/proxy.js`.
 - Use `getAdminSupabase()` (`src/lib/supabase/server.js`) for database writes; it refuses to run without a valid admin session. Only the publishable key is used, so Supabase RLS always applies.
 - Login is rate limited to 5 failures per 15 minutes per IP and per e-mail (in memory; use a shared store if you deploy to multiple instances).
+
+## Deploying to Vercel
+
+Add these in **Vercel → Project → Settings → Environment Variables** (Production), then **redeploy**:
+
+| Variable | Value |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | your Supabase project URL |
+| `SUPABASE_SECRET_KEY` | the Supabase secret key (`sb_secret_…`) — server only, never `NEXT_PUBLIC_` |
+| `ADMIN_EMAIL` | the admin login e-mail |
+| `ADMIN_PASSWORD_HASH` | the bcrypt hash from `.env.local` (`$2b$12$…`). Backslashes before `$` are removed automatically if you copy them by mistake |
+| `ADMIN_SESSION_SECRET` | 32+ random characters (the value in `.env.local` works) |
+| `NEXT_PUBLIC_SITE_NAME`, `NEXT_PUBLIC_SITE_URL` | `Moongil Hair Enterprises` and your live URL |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER`, `INVOICE_CURRENCY` | `917871428829`-style number, `USD` |
+
+If sign-in shows **"Server is not configured. Check these environment variables: …"**, the named variables are missing or invalid.
+Changing a variable only takes effect after a new deployment.
