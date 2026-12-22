@@ -21,6 +21,7 @@ const sortPrices = (rows) =>
 
 // Display order of the business's price lists; unknown slugs sort after these by name.
 const CATEGORY_ORDER = ["single-drawn-hair", "raw-double-drawn-hair", "blonde-613-wefted-hair", "blonde-613-bulk-hair", "closure-double-drawn-hair", "frontal-double-drawn-hair", "second-quality-double-drawn-hair"];
+export const CATEGORY_ORDER_INDEX = (slug) => orderOf(slug);
 const orderOf = (slug) => { const i = CATEGORY_ORDER.indexOf(slug); return i === -1 ? CATEGORY_ORDER.length : i; };
 
 /** Active categories with their active-price count and available subtypes (2 queries). */

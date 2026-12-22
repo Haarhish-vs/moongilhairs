@@ -72,7 +72,7 @@ export default function CustomerDetail({ id }) {
               {orders.map((o) => (
                 <li key={o.id} className="flex items-center justify-between gap-3 py-3">
                   <div className="min-w-0">
-                    <p className="truncate font-medium text-ink">{o.orderNumber}</p>
+                    <Link href={`/orders/${o.id}`} className="block truncate font-medium text-gold-deep underline-offset-2 hover:underline">{o.orderNumber}</Link>
                     <p className="text-xs text-muted">{formatDate(o.orderDate)}</p>
                   </div>
                   <div className="shrink-0 text-right">

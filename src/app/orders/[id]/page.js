@@ -1,8 +1,13 @@
-export default function Page() {
+import { Suspense } from "react";
+import OrderDetailPage from "@/components/orders/OrderDetailPage";
+
+export const metadata = { title: "Order · MOONGILHAIRS" };
+
+export default async function OrderPage({ params }) {
+  const { id } = await params;
   return (
-    <section className="rounded-2xl border border-champagne bg-ivory p-5">
-      <h2 className="text-2xl font-semibold text-gold-deep">Order</h2>
-      <p className="mt-1 text-sm text-ink/70">Coming soon.</p>
-    </section>
+    <Suspense>
+      <OrderDetailPage id={id} />
+    </Suspense>
   );
 }

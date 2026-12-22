@@ -18,6 +18,9 @@ export const SOURCE = [
     prices: [
       ...entries("Straight", "kg", byLength([8, 10, 12, 14, 16, 18, 20, 22, 24], [300, 400, 500, 650, 750, 900, 1050, 1100, 1300])),
       ...entries("Curly (Wavy & Curly)", "kg", byLength([8, 10, 12, 14, 16, 18, 20, 22, 24], [350, 500, 600, 700, 900, 1150, 1300, 1400, 1500])),
+      // Double Drawn Hair price list (per bundle) — added with docs/sql/002_add_double_drawn_bundle_prices.sql
+      ...entries("Straight", "bundle", byLength([8, 10, 12, 14, 16, 18, 20, 22, 24], [30, 40, 50, 65, 75, 90, 105, 110, 130])),
+      ...entries("Curly (Wavy & Curly)", "bundle", byLength([8, 10, 12, 14, 16, 18, 20, 22, 24], [35, 50, 60, 70, 90, 115, 130, 140, 150])),
     ],
   },
   {
@@ -54,4 +57,4 @@ export const SOURCE = [
   },
 ];
 
-export const SOURCE_TOTAL = SOURCE.reduce((n, c) => n + c.prices.length, 0); // 109
+export const SOURCE_TOTAL = SOURCE.reduce((n, c) => n + c.prices.length, 0); // 127

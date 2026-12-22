@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Users, ShoppingBag, Clock, CheckCircle2, UserPlus, PlusCircle, FileText, ListOrdered, RefreshCw, AlertTriangle } from "lucide-react";
+import { Users, ShoppingBag, Clock, CheckCircle2, UserPlus, PlusCircle, FileText, ListOrdered, RefreshCw, AlertTriangle, BarChart3 } from "lucide-react";
 import { formatDate } from "@/lib/format";
 import { DASHBOARD_LINKS as L } from "@/lib/dashboard/routes";
 import { card, Destination, ComingSoon, StatCard, FinanceColumn, RecentOrders, Skeleton } from "./parts";
@@ -118,7 +118,7 @@ export default function DashboardView() {
 
       {!(error && !data) && (
         <>
-          <section aria-label="Business overview" className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          <section aria-label="Business overview" className="grid grid-cols-2 gap-3 md:grid-cols-5">
             <StatCard label="Total Customers" value={o?.customers} hint="All time" link={L.customers} icon={Users} loading={showSkeleton} />
             <StatCard label="Total Orders" value={o?.orders} hint={periodHint} link={L.orders} icon={ShoppingBag} loading={showSkeleton} />
             <StatCard label="Pending Orders" value={o?.pendingOrders} hint={`${periodHint} · incl. confirmed & processing`} link={L.orders} icon={Clock} loading={showSkeleton} />
@@ -148,6 +148,7 @@ export default function DashboardView() {
             ["Create Order", L.createOrder, PlusCircle],
             ["View Orders", L.orders, ListOrdered],
             ["View Invoices", L.invoices, FileText],
+            ["Reports", L.reports, BarChart3],
           ].map(([label, link, Icon]) => (
             <Destination key={label} link={link} className={`${card} flex flex-col items-center gap-2 p-4 text-center`}>
               <Icon size={24} className="text-gold-deep" />

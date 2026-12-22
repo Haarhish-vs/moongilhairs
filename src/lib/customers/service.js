@@ -8,7 +8,7 @@ const LIST_COLUMNS = "id, name, phone, email, created_at";
 const dbError = () => new ApiError(503, "DATABASE_ERROR", "The database is temporarily unavailable");
 
 /** Strip characters that have meaning inside a PostgREST or()/ilike filter. */
-function sanitizeSearch(q) {
+export function sanitizeSearch(q) {
   return q.replace(/[,()"\\%*]/g, " ").replace(/\s+/g, " ").trim();
 }
 

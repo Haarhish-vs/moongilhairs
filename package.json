@@ -14,7 +14,12 @@
     "verify:dashboard": "node scripts/verify-dashboard.mjs",
     "verify:customers": "node scripts/verify-customers.mjs",
     "verify:catalogue-data": "node scripts/verify-catalogue-data.mjs",
-    "verify:catalogue": "node scripts/verify-catalogue.mjs"
+    "verify:catalogue": "node scripts/verify-catalogue.mjs",
+    "verify:orders": "node scripts/verify-orders.mjs",
+    "verify:invoices": "node scripts/verify-invoices.mjs",
+    "verify:payments": "node scripts/verify-payments.mjs",
+    "verify:reports": "node scripts/verify-reports.mjs",
+    "verify:settings": "node scripts/verify-settings.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
@@ -28,6 +33,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -35,7 +41,6 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.35",
-    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
   "type": "module"

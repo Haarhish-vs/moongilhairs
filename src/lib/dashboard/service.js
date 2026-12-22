@@ -1,5 +1,6 @@
 import "server-only";
-import { getRange, todayInTimezone, DEFAULT_TIMEZONE } from "./dates.js";
+import { getRange, todayInTimezone } from "./dates.js";
+import { getBusinessTimezone } from "@/lib/settings/timezone";
 import { summarizeFinance, orderInvoiceTotal } from "./finance.js";
 import { OPEN_ORDER_STATUSES, COMPLETED_ORDER_STATUSES } from "./statuses.js";
 
@@ -23,7 +24,7 @@ async function fetchAll(makeQuery) {
 
 /** All privileged reads for the dashboard. `supabase` must come from getAdminSupabase(). */
 export async function loadDashboard(supabase, range, now = new Date()) {
-  const timeZone = process.env.BUSINESS_TIMEZONE || DEFAULT_TIMEZONE;
+  const timeZone = await getBusinessTimezone();
   const period = getRange(range, now, timeZone);
   const month = getRange("month", now, timeZone);
 

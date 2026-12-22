@@ -59,7 +59,7 @@ try {
   const expectedNames = SOURCE.map((s) => s.name).sort();
   check("1 all seven categories load, no extras", r.status === 200 && cats.length === 7 && JSON.stringify(cats.map((c) => c.name).sort()) === JSON.stringify(expectedNames), cats.map((c) => c.name).join(" | "));
   check("category shows active price count + subtypes", cats.every((c) => c.activePriceCount > 0 && c.subtypes.length > 0));
-  check("active price counts total 109", cats.reduce((n, c) => n + c.activePriceCount, 0) === SOURCE_TOTAL);
+  check("active price counts total 127", cats.reduce((n, c) => n + c.activePriceCount, 0) === SOURCE_TOTAL);
 
   // 2. every price through the API vs supplied catalogue
   let verified = 0; const mismatches = [];
@@ -89,11 +89,11 @@ try {
   d = await get(bulk, "q=19-22");
   check("search by length range label", d.prices.length === 1 && d.prices[0].priceUsd === 950);
   d = await get(raw, "q=curly&length=8");
-  check("combined search + length filter", d.prices.length === 1 && d.prices[0].priceUsd === 350);
+  check("combined search + length filter (Curly 8: $350 per kg and $35 per bundle)", d.prices.length === 2 && d.prices.map((p) => `${p.unit}=${p.priceUsd}`).sort().join() === "bundle=35,kg=350");
   d = await get(single, "q=zzzz");
   check("no-match search returns empty list", d.prices.length === 0 && d.total === 24);
   check("rows sorted by subtype then numeric length", (await get(single, "subtype=Curly")).prices.map((p) => Number(p.length)).join() === "10,12,14,16,18,20,22,24,26,28,30,32");
-  check("API returns USD numeric prices + units for labels", (await get(raw, "")).prices.every((p) => typeof p.priceUsd === "number" && p.unit === "kg"));
+  check("API returns USD numeric prices + units for labels", (await get(raw, "")).prices.every((p) => typeof p.priceUsd === "number" && (p.unit === "kg" || p.unit === "bundle")));
 
   // 404s
   r = await api(`/api/catalogue/categories/${fakeId}/prices`); check("unknown category -> 404", r.status === 404);
@@ -183,7 +183,7 @@ try {
   const leftC = (await db.from("customers").select("id", { count: "exact", head: true }).ilike("name", `${TAG}%`)).count;
   check("cleanup: temporary test rows removed", leftC === 0);
   const data = spawnSync(process.execPath, ["scripts/verify-catalogue-data.mjs"], { encoding: "utf8" });
-  check("final: database still matches the supplied catalogue (109/109)", data.status === 0, data.stdout.split("\n").find((l) => l.startsWith("Prices verified")) ?? "");
+  check("final: database still matches the supplied catalogue (127/127)", data.status === 0, data.stdout.split("\n").find((l) => l.startsWith("Prices verified")) ?? "");
 }
 console.log(failed ? `\n${failed} check(s) failed` : "\nAll catalogue checks passed");
 process.exit(failed ? 1 : 0);

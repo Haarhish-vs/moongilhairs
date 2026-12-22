@@ -8,7 +8,7 @@ export function formatDate(ymd, opts = { day: "numeric", month: "short", year: "
   return new Intl.DateTimeFormat("en-US", { ...opts, timeZone: "UTC" }).format(new Date(Date.UTC(y, m - 1, d)));
 }
 
-const BUSINESS_TZ = process.env.NEXT_PUBLIC_BUSINESS_TIMEZONE || "Asia/Kolkata";
+export const BUSINESS_TZ = process.env.NEXT_PUBLIC_BUSINESS_TIMEZONE || "Asia/Kolkata";
 
 /** Format a timestamptz (ISO string) as a business-timezone date, optionally with time. */
 export function formatTimestamp(iso, withTime = false) {
@@ -19,3 +19,6 @@ export function formatTimestamp(iso, withTime = false) {
     timeZone: BUSINESS_TZ,
   }).format(new Date(iso));
 }
+
+/** Today's calendar date (YYYY-MM-DD) in the business timezone. */
+export const todayYMD = () => new Intl.DateTimeFormat("en-CA", { timeZone: BUSINESS_TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
