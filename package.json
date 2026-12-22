@@ -1,0 +1,42 @@
+{
+  "name": "moongil-orders",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --test",
+    "setup:env": "node scripts/setup-env.mjs",
+    "admin:password": "node scripts/set-admin-password.mjs",
+    "verify:auth": "node scripts/verify-auth.mjs",
+    "lint": "eslint .",
+    "verify:dashboard": "node scripts/verify-dashboard.mjs",
+    "verify:customers": "node scripts/verify-customers.mjs",
+    "verify:catalogue-data": "node scripts/verify-catalogue-data.mjs",
+    "verify:catalogue": "node scripts/verify-catalogue.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "bcryptjs": "^3.0.3",
+    "dexie": "^4.4.7",
+    "jose": "^6.3.1",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "lucide-react": "^1.95.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  },
+  "type": "module"
+}
