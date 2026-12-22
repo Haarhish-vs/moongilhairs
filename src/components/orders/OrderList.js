@@ -9,6 +9,7 @@ import { ORDER_STATUSES, STATUS_LABEL } from "@/lib/orders/status";
 import { card, btnPrimary, btnSecondary, PageHeader, ErrorBox } from "@/components/customers/ui";
 import { Skeleton, StatusBadge } from "@/components/dashboard/parts";
 import { selectClass } from "./PriceSelector";
+import FlashBanner from "@/components/common/FlashBanner";
 
 const PAGE_SIZE = 20;
 
@@ -68,6 +69,7 @@ export default function OrderList() {
         subtitle={total === undefined ? " " : filtered ? `${total} matching` : `${total} ${total === 1 ? "order" : "orders"}`}
         action={<Link href="/orders/new" className={btnPrimary}><Plus size={16} />New</Link>}
       />
+      <FlashBanner />
 
       <div className="relative mb-3">
         <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />

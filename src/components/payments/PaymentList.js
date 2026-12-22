@@ -9,6 +9,7 @@ import { PAYMENT_METHODS, NO_METHOD } from "@/lib/payments/schema";
 import { card, btnPrimary, btnSecondary, PageHeader, ErrorBox } from "@/components/customers/ui";
 import { Skeleton } from "@/components/dashboard/parts";
 import { selectClass } from "@/components/orders/PriceSelector";
+import FlashBanner from "@/components/common/FlashBanner";
 
 const PAGE_SIZE = 20;
 
@@ -86,6 +87,7 @@ export default function PaymentList() {
         subtitle={data ? `${data.total} ${filtered ? "matching" : data.total === 1 ? "payment" : "payments"}` : " "}
         action={<Link href="/payments/new" className={btnPrimary}><Plus size={16} />Record Payment</Link>}
       />
+      <FlashBanner />
       <Summary s={summary} error={summaryError} onRetry={loadSummary} />
 
       <div className="relative mb-3">

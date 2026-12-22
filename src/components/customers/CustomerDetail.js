@@ -7,6 +7,7 @@ import { Pencil } from "lucide-react";
 import { formatDate, formatTimestamp, formatUSD } from "@/lib/format";
 import { useCustomer } from "@/hooks/useCustomer";
 import { StatusBadge, Skeleton } from "@/components/dashboard/parts";
+import DeleteButton from "@/components/common/DeleteButton";
 import { card, btnPrimary, btnSecondary, PageHeader, ErrorBox, Banner } from "./ui";
 
 function Row({ label, children }) {
@@ -46,7 +47,16 @@ export default function CustomerDetail({ id }) {
       <PageHeader
         title={c.name}
         back={{ href: "/customers", label: "Customers" }}
-        action={<Link href={`/customers/${c.id}/edit`} className={btnPrimary}><Pencil size={16} />Edit</Link>}
+        action={
+          <div className="flex flex-wrap justify-end gap-2">
+            <Link href={`/customers/${c.id}/edit`} className={btnPrimary}><Pencil size={16} />Edit</Link>
+            <DeleteButton endpoint={`/api/customers/${c.id}`} confirmText={c.name} redirectTo="/customers" title={`Delete ${c.name}?`}
+              consequences={[
+                "The customer record",
+                orders.length ? `${orders.length} ${orders.length === 1 ? "order" : "orders"}, with all items, invoices, payments and shipments` : "No orders, invoices or payments are attached",
+              ]} />
+          </div>
+        }
       />
 
       <div className="grid gap-4 md:grid-cols-2">

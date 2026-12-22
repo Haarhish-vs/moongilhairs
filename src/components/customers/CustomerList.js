@@ -8,6 +8,7 @@ import { formatTimestamp } from "@/lib/format";
 import { apiFetch } from "@/lib/customers/client";
 import { card, btnPrimary, btnSecondary, PageHeader, ErrorBox } from "./ui";
 import { Skeleton } from "@/components/dashboard/parts";
+import FlashBanner from "@/components/common/FlashBanner";
 
 const PAGE_SIZE = 20;
 
@@ -63,6 +64,7 @@ export default function CustomerList() {
         subtitle={total === undefined ? " " : searching ? `${total} matching` : `${total} ${total === 1 ? "customer" : "customers"}`}
         action={<Link href="/customers/new" className={btnPrimary}><UserPlus size={16} />Add</Link>}
       />
+      <FlashBanner />
 
       <div className="relative mb-4">
         <Search size={18} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" />

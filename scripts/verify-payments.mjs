@@ -127,7 +127,7 @@ try {
   check("detail: payment history for the invoice (2 payments, this one flagged)", d.history.length === 2 && d.history.filter((h) => h.current).length === 1 && d.history[0].date === OLD);
   for (const [l, id] of [["unknown uuid", crypto.randomUUID()], ["malformed id", "not-a-uuid"]]) check(`detail ${l}: 404`, (await api(`/api/payments/${id}`)).status === 404);
   const pid = I1.payments[0].id;
-  check("payments are read-only: PATCH / PUT / DELETE are not available (405)", (await Promise.all(["PATCH", "PUT", "DELETE"].map((m) => api(`/api/payments/${pid}`, { method: m, body: { amount_usd: 1 } })))).every((x) => x.status === 405));
+  check("payments cannot be edited: PATCH / PUT are not available (405); deleting is a separate, confirmed action", (await Promise.all(["PATCH", "PUT"].map((m) => api(`/api/payments/${pid}`, { method: m, body: { amount_usd: 1 } })))).every((x) => x.status === 405));
 
   // ---------- invoice picker ----------
   j = await J(await api(`/api/payments/invoices?q=${TAG}`)); const pickNums = j.data.invoices.map((i) => i.invoiceNumber);

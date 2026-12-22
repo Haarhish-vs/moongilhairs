@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Phone, Mail, MapPin, FileText } from "lucide-react";
 import { apiFetch } from "@/lib/customers/client";
 import { formatDate, formatTimestamp, formatUSD } from "@/lib/format";
+import DeleteButton from "@/components/common/DeleteButton";
 import { card, btnPrimary, btnSecondary, PageHeader, ErrorBox } from "@/components/customers/ui";
 import { StatusBadge, Skeleton } from "@/components/dashboard/parts";
 
@@ -37,7 +38,16 @@ export default function PaymentDetail({ id }) {
   const row = "flex justify-between gap-4 py-2";
   return (
     <div>
-      <PageHeader title={formatUSD(p.amount)} subtitle={p.reference} back={{ href: "/payments", label: "Payments" }} action={p.invoice && <StatusBadge status={p.invoice.status} />} />
+      <PageHeader title={formatUSD(p.amount)} subtitle={p.reference} back={{ href: "/payments", label: "Payments" }} action={
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          {p.invoice && <StatusBadge status={p.invoice.status} />}
+          <DeleteButton endpoint={`/api/payments/${p.id}`} confirmText={p.reference} redirectTo="/payments" title={`Delete payment ${p.reference}?`}
+            consequences={[
+              `This ${formatUSD(p.amount)} payment record`,
+              p.invoice ? `Invoice ${p.invoice.invoiceNumber} is recalculated: its paid amount, balance and status update automatically` : "No invoice is linked",
+            ]} />
+        </div>
+      } />
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-4">
           <section className={`${card} p-4`}>

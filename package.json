@@ -19,7 +19,8 @@
     "verify:invoices": "node scripts/verify-invoices.mjs",
     "verify:payments": "node scripts/verify-payments.mjs",
     "verify:reports": "node scripts/verify-reports.mjs",
-    "verify:settings": "node scripts/verify-settings.mjs"
+    "verify:settings": "node scripts/verify-settings.mjs",
+    "verify:delete": "node scripts/verify-delete.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

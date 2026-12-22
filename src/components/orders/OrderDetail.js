@@ -8,6 +8,7 @@ import { unitLabel } from "@/lib/catalogue/units";
 import { apiFetch } from "@/lib/customers/client";
 import { useOrder } from "@/hooks/useOrders";
 import { StatusBadge, Skeleton } from "@/components/dashboard/parts";
+import DeleteButton from "@/components/common/DeleteButton";
 import { card, btnPrimary, btnSecondary, PageHeader, ErrorBox, Banner } from "@/components/customers/ui";
 import OrderStatus from "./OrderStatus";
 
@@ -49,7 +50,18 @@ export default function OrderDetail({ id, notice }) {
         title={order.orderNumber}
         subtitle={`${formatDate(order.orderDate)} · ${order.items.length} ${order.items.length === 1 ? "item" : "items"}`}
         back={{ href: "/orders", label: "Orders" }}
-        action={<Link href={`/orders/${order.id}/edit`} className={btnSecondary}><Pencil size={16} />Edit</Link>}
+        action={
+          <div className="flex flex-wrap justify-end gap-2">
+            <Link href={`/orders/${order.id}/edit`} className={btnSecondary}><Pencil size={16} />Edit</Link>
+            <DeleteButton endpoint={`/api/orders/${order.id}`} confirmText={order.orderNumber} redirectTo="/orders" title={`Delete order ${order.orderNumber}?`}
+              consequences={[
+                `The order and its ${order.items.length} ${order.items.length === 1 ? "item" : "items"}`,
+                order.invoice ? `Invoice ${order.invoice.invoiceNumber}` : "No invoice is attached",
+                order.payments.length ? `${order.payments.length} recorded ${order.payments.length === 1 ? "payment" : "payments"}` : "No payments are recorded",
+                "Any shipments for this order",
+              ]} />
+          </div>
+        }
       />
       {banner && <Banner onClose={() => setBanner("")}>{banner}</Banner>}
       {order.warnings.map((w) => <p key={w} role="alert" className="mb-3 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{w}</p>)}
